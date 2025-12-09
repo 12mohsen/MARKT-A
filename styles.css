@@ -1,0 +1,372 @@
+:root {
+    --primary-color: #4e73df;
+    --secondary-color: #1cc88a;
+    --danger-color: #e74a3b;
+    --warning-color: #f6c23e;
+    --info-color: #36b9cc;
+    --dark-color: #5a5c69;
+    --light-color: #f8f9fc;
+    --bg-color: #1a1a2e;
+    --card-bg: #16213e;
+    --text-color: #e6e6e6;
+    --text-muted: #a1a1a1;
+    --border-color: #2d3748;
+}
+.watchlist-item.dragging { opacity: .65; }
+.watchlist-item.drag-over { outline: 2px dashed var(--primary-color); }
+
+html, body { height: 100%; }
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+.page-main { flex: 1 0 auto; }
+
+/* Dark theme overrides */
+.dark-theme {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.dark-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(0, 0, 0, 0.2);
+    margin-bottom: 1.5rem;
+}
+
+.card-header {
+    border-bottom: 1px solid var(--border-color);
+    background-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Trend banner (Technical tab) */
+.trend-banner {
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    position: relative;
+    overflow: hidden;
+}
+.trend-banner .inner { display: flex; align-items: center; gap: 0.75rem; }
+.trend-banner .text { font-size: 1.25rem; font-weight: 700; }
+.trend-banner .hint { color: var(--text-muted); }
+.trend-banner.up { background: rgba(34,197,94,0.15); border-color: rgba(34,197,94,0.35); }
+.trend-banner.up .text { color: #22c55e; }
+.trend-banner.down { background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.35); }
+.trend-banner.down .text { color: #ef4444; }
+.trend-banner.neutral { background: rgba(255,255,255,0.05); }
+
+/* Chart containers */
+#priceLineChart, #volumeBarChart, #miniSpark { width: 100%; }
+
+/* Sticky footer at page end (not overlay) */
+.app-footer {
+    margin-top: auto;
+    padding: 8px 0;
+    color: #ffffff;
+    background: transparent;
+    border-top: 1px solid var(--border-color);
+}
+.app-footer small { opacity: 0.8; }
+
+/* Form controls */
+.form-control, .form-select {
+    background-color: #2d3748;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #2d3748;
+    color: var(--text-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(78, 115, 223, 0.25);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: #2e59d9;
+    border-color: #2653d4;
+}
+
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* Tabs */
+.nav-tabs {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nav-tabs .nav-link {
+    color: var(--text-muted);
+    border: 1px solid transparent;
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+    margin-bottom: -1px;
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--primary-color);
+    background-color: var(--card-bg);
+    border-color: var(--border-color) var(--border-color) var(--card-bg);
+    font-weight: 600;
+}
+
+.nav-tabs .nav-link:hover {
+    border-color: var(--border-color) var(--border-color) var(--border-color);
+    color: var(--text-color);
+}
+
+/* Tables */
+.table {
+    color: var(--text-color);
+}
+
+.table th {
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border-color);
+}
+
+.table td {
+    border-top: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+
+/* Info cards */
+.info-card {
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-right: 4px solid var(--primary-color);
+    transition: transform 0.2s;
+}
+
+.info-card:hover {
+    transform: translateY(-3px);
+}
+
+.info-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+}
+
+.info-value {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+/* Watchlist items */
+.watchlist-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    margin-bottom: 0.5rem;
+    border-radius: 0.375rem;
+    background-color: rgba(0, 0, 0, 0.1);
+    transition: all 0.2s;
+}
+
+.watchlist-item.active {
+    background-color: rgba(13, 110, 253, 0.15);
+    border-color: rgba(13, 110, 253, 0.4);
+}
+
+/* Make the watchlist scrollable to avoid overly tall cards */
+#watchlist {
+    max-height: 55vh;
+    overflow-y: auto;
+}
+
+/* Market tab: constrain height and make list scrollable */
+#market {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: 70vh;
+}
+#market #marketList {
+    overflow-y: auto;
+    flex: 1 1 auto;
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
+}
+
+/* All-stocks tab: keep content tight, scroll only table when needed */
+#allstocks {
+    display: block;
+    margin-top: -1rem; /* قرب المحتوى أكثر من أعلى التبويب */
+}
+#allstocks .table-responsive {
+    max-height: 55vh; /* جدول فقط هو الذي يكتسب التمرير عند زيادة الصفوف */
+    overflow: auto;
+}
+
+.watchlist-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    transform: translateX(5px);
+}
+
+.watchlist-item .stock-name {
+    font-weight: 600;
+    margin-right: 0.5rem;
+}
+
+.watchlist-item .stock-price {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.watchlist-item .stock-change {
+    font-size: 0.875rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+.watchlist-item .positive {
+    color: #1cc88a;
+    background-color: rgba(28, 200, 138, 0.1);
+}
+
+.watchlist-item .negative {
+    color: #e74a3b;
+    background-color: rgba(231, 74, 59, 0.1);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #2d3748;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #4a5568;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #718096;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .card {
+        margin-bottom: 1rem;
+    }
+    
+    .info-card {
+        margin-bottom: 0.75rem;
+    }
+
+    /* Technical toolbar: wrap and avoid overflow */
+    #technicalToolbar { flex-direction: column; align-items: stretch !important; gap: .5rem; }
+    #technicalToolbar > h4 { font-size: 1.05rem; }
+    #technicalToolbar > div { flex-wrap: wrap; }
+    .ai-saved-controls { width: 100%; gap: .5rem !important; }
+    #aiSavedList { width: 100% !important; min-width: 0; }
+    #aiViewSavedBtn, #aiDeleteSavedBtn { flex: 0 0 auto; }
+}
+
+/* Animation for price changes */
+@keyframes priceUp {
+    from { background-color: rgba(28, 200, 138, 0.2); }
+    to { background-color: transparent; }
+}
+
+@keyframes priceDown {
+    from { background-color: rgba(231, 74, 59, 0.2); }
+    to { background-color: transparent; }
+}
+
+.price-up {
+    animation: priceUp 2s ease-out;
+}
+
+.price-down {
+    animation: priceDown 2s ease-out;
+}
+
+/* Loading spinner */
+.spinner-border {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-width: 0.2em;
+}
+
+/* Custom checkbox */
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.form-switch .form-check-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(78, 115, 223, 0.25);
+}
+
+/* Tooltip */
+.tooltip-inner {
+    background-color: var(--dark-color);
+    color: var(--light-color);
+    border-radius: 0.25rem;
+    padding: 0.5rem 1rem;
+}
+
+.bs-tooltip-auto[data-popper-placement^=top] .tooltip-arrow::before, 
+.bs-tooltip-top .tooltip-arrow::before {
+    border-top-color: var(--dark-color);
+}
+
+/* Custom scroll for dropdowns */
+.dropdown-menu {
+    max-height: 300px;
+    overflow-y: auto;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+}
+
+.dropdown-item {
+    color: var(--text-color);
+    padding: 0.5rem 1.5rem;
+}
+
+.dropdown-item:hover, .dropdown-item:focus {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-color);
+}
+
+.dropdown-divider {
+    border-top: 1px solid var(--border-color);
+}

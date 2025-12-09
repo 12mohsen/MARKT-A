@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق الأسهم السعودية</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <div class="container mt-4">
+        <header class="mb-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1 class="text-primary">تطبيق الأسهم السعودية</h1>
+                <div class="api-control">
+                    <div class="d-flex gap-3 align-items-center flex-wrap">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="apiToggle" checked>
+                            <label class="form-check-label" for="apiToggle">تفعيل المفتاح</label>
+                        </div>
+                        <div class="input-group" style="max-width: 260px;">
+                            <label class="input-group-text" for="providerSelect">المزوّد</label>
+                            <select class="form-select" id="providerSelect">
+                                <option value="auto" selected>تلقائي</option>
+                                <option value="finnhub">Finnhub</option>
+                                <option value="marketstack">Marketstack</option>
+                            </select>
+                            <button class="btn btn-outline-danger" type="button" id="removeProviderBtn" title="إزالة المزوّد المحدد">إزالة</button>
+                        </div>
+                        <div class="input-group" style="max-width: 260px;">
+                            <input type="text" class="form-control" id="addProviderName" placeholder="اسم مزوّد جديد">
+                            <button class="btn btn-outline-secondary" type="button" id="addProviderBtn">إضافة</button>
+                        </div>
+                        <div class="input-group" style="max-width: 260px;">
+                            <label class="input-group-text" for="aiProviderSelect">ذكاء اصطناعي</label>
+                            <select class="form-select" id="aiProviderSelect">
+                                <option value="none" selected>إيقاف</option>
+                                <option value="openai">OpenAI</option>
+                                <option value="deepseek">DeepSeek</option>
+                                <option value="gemini">Gemini</option>
+                            </select>
+                            <button class="btn btn-outline-danger" type="button" id="removeAIProviderBtn" title="إزالة مزوّد الذكاء المحدد">إزالة</button>
+                        </div>
+                        <div class="input-group" style="max-width: 260px;">
+                            <input type="text" class="form-control" id="addAIProviderName" placeholder="اسم ذكاء اصطناعي جديد">
+                            <button class="btn btn-outline-secondary" type="button" id="addAIProviderBtn">إضافة</button>
+                        </div>
+                    </div>
+                    <div class="row g-2 mt-2" id="apiKeyContainer">
+                        <div class="col-auto">
+                            <div class="input-group">
+                                <span class="input-group-text">Finnhub</span>
+                                <input type="password" class="form-control" id="apiKeyFinnhub" placeholder="Token">
+                                <button class="btn btn-outline-primary" type="button" id="saveApiKeyFinnhub">حفظ</button>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="input-group">
+                                <span class="input-group-text">Marketstack</span>
+                                <input type="password" class="form-control" id="apiKeyMarketstack" placeholder="Access Key">
+                                <button class="btn btn-outline-primary" type="button" id="saveApiKeyMarketstack">حفظ</button>
+                            </div>
+                        </div>
+                        <div class="w-100"></div>
+                        <div class="col-auto">
+                            <div class="input-group">
+                                <span class="input-group-text">OpenAI</span>
+                                <input type="password" class="form-control" id="apiKeyOpenAI" placeholder="API Key">
+                                <button class="btn btn-outline-primary" type="button" id="saveApiKeyOpenAI">حفظ</button>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="input-group">
+                                <span class="input-group-text">DeepSeek</span>
+                                <input type="password" class="form-control" id="apiKeyDeepSeek" placeholder="API Key">
+                                <button class="btn btn-outline-primary" type="button" id="saveApiKeyDeepSeek">حفظ</button>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="input-group">
+                                <span class="input-group-text">Gemini</span>
+                                <input type="password" class="form-control" id="apiKeyGemini" placeholder="API Key">
+                                <button class="btn btn-outline-primary" type="button" id="saveApiKeyGemini">حفظ</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="market" role="tabpanel">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h4 class="mb-0">سوق الأسهم السعودية (XSAU)</h4>
+                            <div class="d-flex align-items-center gap-2">
+                                <button class="btn btn-outline-primary btn-sm" id="fetchMarketXsau">تحميل السوق</button>
+                                <button class="btn btn-outline-secondary btn-sm" id="saveMarketXsau">حفظ</button>
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <div class="input-group" style="max-width: 360px;">
+                                <input type="text" class="form-control" id="marketSearch" placeholder="ابحث باسم الشركة أو الرمز...">
+                                <span class="input-group-text" id="marketStatus">جاهز</span>
+                            </div>
+                        </div>
+                        <div id="marketList" class="list-group"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card mb-4 dark-card">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="mb-0">بحث عن الأسهم</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-group mb-3">
+                            <input type="text" class="form-control" id="stockSearch" placeholder="ابحث عن سهم...">
+                            <button class="btn btn-primary" id="searchBtn">بحث</button>
+                        </div>
+                        <div id="searchResults" class="list-group">
+                            <!-- Search results will appear here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card dark-card">
+                    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">قائمة المتابعة</h5>
+                        <div class="d-flex align-items-center gap-2">
+                            <button class="btn btn-outline-light btn-sm" id="batchRefreshWatchlist" title="سحب جماعي للأسعار (حتى 100)"><i class="bi bi-cloud-download"></i></button>
+                            <span class="badge bg-primary" id="watchlistCount">0</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="watchlist" class="list-group">
+                            <!-- Watchlist items will appear here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <ul class="nav nav-tabs" id="stockTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="prices-tab" data-bs-toggle="tab" data-bs-target="#prices" type="button" role="tab">الأسعار</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="technical-tab" data-bs-toggle="tab" data-bs-target="#technical" type="button" role="tab">التحليل الفني</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="financial-tab" data-bs-toggle="tab" data-bs-target="#financial" type="button" role="tab">التحليل المالي</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="history-tab" data-bs-toggle="tab" data-bs-target="#history" type="button" role="tab">البيانات التاريخية</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="market-tab" data-bs-toggle="tab" data-bs-target="#market" type="button" role="tab">السوق</button>
+                    </li>
+                </ul>
+                <!-- Auto-refresh control (top-left) -->
+                <div class="mb-2 text-start d-flex align-items-center gap-2">
+                    <label class="form-label mb-0">تحديث تلقائي</label>
+                    <select id="autoRefreshSelect" class="form-select form-select-sm" style="width:auto;display:inline-block;">
+                        <option value="0">إيقاف</option>
+                        <option value="30000">كل 30ث</option>
+                        <option value="60000" selected>كل 60ث</option>
+                        <option value="120000">كل 120ث</option>
+                    </select>
+                    <span class="ms-2 small text-muted" id="autoRefreshStatus">متوقف</span>
+                </div>
+                <div class="tab-content p-3 border border-top-0 rounded-bottom dark-card" id="stockTabsContent">
+                    <div class="tab-pane fade show active" id="prices" role="tabpanel">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h4 class="mb-0" id="currentStockName">اختر سهمًا لعرض التفاصيل</h4>
+                            <div class="d-flex align-items-center gap-2">
+                                <span id="pricesDataStatus" class="ms-1"></span>
+                                <button class="btn btn-outline-primary btn-sm" id="refreshBtn"><i class="bi bi-arrow-clockwise"></i> تحديث</button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="info-card">
+                                    <div class="info-label">السعر الحالي</div>
+                                    <div class="info-value" id="currentPrice">-</div>
+                                </div>
+                                <div class="info-card">
+                                    <div class="info-label">التغيير</div>
+                                    <div class="info-value" id="change">-</div>
+                                </div>
+                                <div class="info-card">
+                                    <div class="info-label">نسبة التغيير</div>
+                                    <div class="info-value" id="changePercent">-</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="info-card">
+                                    <div class="info-label">أعلى سعر</div>
+                                    <div class="info-value" id="highPrice">-</div>
+                                </div>
+                                <div class="info-card">
+                                    <div class="info-label">أدنى سعر</div>
+                                    <div class="info-value" id="lowPrice">-</div>
+                                </div>
+                                <div class="info-card">
+                                    <div class="info-label">حجم التداول</div>
+                                    <div class="info-value" id="volume">-</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="technical" role="tabpanel">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h4 class="mb-0">التحليل الفني <span id="technicalStockName" class="text-info"></span></h4>
+                            <div class="d-flex align-items-center gap-2">
+                                <span id="technicalDataStatus" class="ms-1"></span>
+                                <button class="btn btn-outline-primary btn-sm" id="computeTechnicalsBtn"><i class="bi bi-magic"></i> تحديث المؤشرات</button>
+                                <button class="btn btn-outline-success btn-sm" id="aiAnalyzeBtn"><i class="bi bi-stars"></i> التحليل العميق للأسهم</button>
+                            </div>
+                        </div>
+                        <div class="small text-muted mb-3" id="technicalDateInfo"></div>
+                        <div class="mb-3">
+                            <div class="form-control" id="aiAnalysisOutput" style="min-height: 96px; white-space: pre-wrap;"></div>
+                            <div id="aiAnalysisError" class="small text-warning mt-1"></div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="d-flex align-items-center gap-2">
+                                    <i id="aiRecoTrendIcon" class="bi bi-dash-circle text-muted fs-5"></i>
+                                    <span id="aiRecoTrendText" class="fw-semibold text-muted">لا توصية</span>
+                                </div>
+                                <div class="vr"></div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="bi bi-shield-check text-info"></i>
+                                    <span id="aiRecoInvestText" class="text-info">—</span>
+                                </div>
+                                <div class="vr"></div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="bi bi-compass text-secondary"></i>
+                                    <span id="aiRecoOutlookText" class="text-secondary">—</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="info-card">
+                                    <div class="info-label">المتوسط المتحرك (50 يوم)</div>
+                                    <div class="info-value" id="ma50">-</div>
+                                </div>
+                                <div class="info-card">
+                                    <div class="info-label">المتوسط المتحرك (200 يوم)</div>
+                                    <div class="info-value" id="ma200">-</div>
+                                </div>
+                                <div class="info-card">
+                                    <div class="info-label">اتجاه حجم التداول</div>
+                                    <div class="info-value" id="volTrend">-</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="info-card">
+                                    <div class="info-label">مؤشر القوة النسبية (RSI)</div>
+                                    <div class="info-value" id="rsi">-</div>
+                                </div>
+                                <div class="info-card">
+                                    <div class="info-label">المؤشر الاتجاهي المتوسط (ADX)</div>
+                                    <div class="info-value" id="adx">-</div>
+                                </div>
+                                <div class="info-card">
+                                    <div class="info-label">نظرة عامة</div>
+                                    <div class="info-value" id="sentiment">-</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <canvas id="technicalChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="financial" role="tabpanel">
+                        <h4 class="mb-4">التحليل المالي <span id="financialStockName" class="text-info"></span> <span id="financialDataStatus" class="ms-1"></span></h4>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="info-card">
+                                    <div class="info-label">ربحية السهم (EPS)</div>
+                                    <div class="info-value" id="eps">-</div>
+                                </div>
+                                <div class="info-card">
+                                    <div class="info-label">القيمة الدفترية للسهم</div>
+                                    <div class="info-value" id="bookValue">-</div>
+                                </div>
+                                <div class="info-card">
+                                    <div class="info-label">مكرر الربحية (P/E)</div>
+                                    <div class="info-value" id="pe">-</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="info-card">
+                                    <div class="info-label">العائد على حقوق المساهمين (ROE)</div>
+                                    <div class="info-value" id="roe">-</div>
+                                </div>
+                                <div class="info-card">
+                                    <div class="info-label">صافي الربح (آخر ربع سنوي)</div>
+                                    <div class="info-value" id="netIncome">-</div>
+                                </div>
+                                <div class="info-card">
+                                    <div class="info-label">إجمالي الأصول</div>
+                                    <div class="info-value" id="totalAssets">-</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="history" role="tabpanel">
+                        <h4 class="mb-4">البيانات التاريخية <span id="historyStockName" class="text-info"></span> <span id="historyDataStatus" class="ms-1"></span></h4>
+                        <div class="mb-3">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="startDate" class="form-label">من تاريخ</label>
+                                    <input type="date" class="form-control" id="startDate">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="endDate" class="form-label">إلى تاريخ</label>
+                                    <input type="date" class="form-control" id="endDate">
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2 mt-3">
+                                <button class="btn btn-primary" id="loadHistory">تحميل البيانات</button>
+                                <button class="btn btn-outline-primary" id="saveAllHistory">تحميل وحفظ لكل القائمة</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>التاريخ</th>
+                                        <th>الافتتاح</th>
+                                        <th>الإغلاق</th>
+                                        <th>الأعلى</th>
+                                        <th>الأدنى</th>
+                                        <th>حجم التداول</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="historyTableBody">
+                                    <!-- Historical data will be inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete confirmation modal -->
+    <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">تأكيد الحذف</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    هل تريد حذف <strong id="deleteConfirmName"></strong>
+                    <span class="text-muted"> • </span>
+                    <span id="deleteConfirmSymbol" class="text-muted"></span> من قائمة المتابعة؟
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-danger" id="deleteConfirmBtn"><i class="bi bi-trash"></i> حذف</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
